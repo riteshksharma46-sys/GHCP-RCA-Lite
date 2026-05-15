@@ -1,0 +1,11 @@
+{
+  "results": [
+    {
+      "id": "12345678",
+      "title": "_STUB_ RTCE Batch Operations Runbook",
+      "space": {"key": "RTCE"},
+      "excerpt": "This runbook covers the standard operating procedures for RTCE batch job failures...",
+      "_links": {"webui": "/spaces/RTCE/pages/12345678"}
+    }
+  ]
+}

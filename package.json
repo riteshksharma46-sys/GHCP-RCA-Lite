@@ -1,0 +1,16 @@
+{
+  "name": "ghcp-rca-lite",
+  "version": "1.0.0",
+  "description": "RCA agent orchestrator using GitHub Copilot SDK",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/copilot_orchestrator.mjs",
+    "probe": "node scripts/sdk_probe.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@github/copilot-sdk": "^0.1.32",
+    "keytar": "^7.9.0",
+    "yaml": "^2.4.0"
+  }
+}

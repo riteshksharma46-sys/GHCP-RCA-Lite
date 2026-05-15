@@ -1,0 +1,10 @@
+{
+  "result": [
+    {
+      "number": "KB0012345",
+      "short_description": "_STUB_ RTCE Batch Recovery Procedures",
+      "text": "When S1PN_RTCE jobs fail with NOTOK status, first check sysout logs...",
+      "sys_id": "REDACTED"
+    }
+  ]
+}

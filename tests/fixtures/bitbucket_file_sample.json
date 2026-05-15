@@ -1,0 +1,6 @@
+{
+  "content": "#!/bin/bash\n# merge_mag_catalogue.sh — _STUB_ fixture\nset -euo pipefail\n\nLOG_DIR=\"${LOG_DIR:-/var/log/rtce/batch}\"\nDATE=$(date +%Y%m%d)\n\necho \"[$(date)] Starting MAG catalogue merge\" | tee -a \"$LOG_DIR/merge_mag_$DATE.log\"\n\n/opt/rtce/bin/pdcube_generator --mode=merge --catalogue=mag --output=/data/rtce/mag_merged.dat 2>&1 | tee -a \"$LOG_DIR/merge_mag_$DATE.log\"\n\nRC=$?\nif [ $RC -ne 0 ]; then\n    echo \"[$(date)] ERROR: pdcube_generator exited with code $RC\" | tee -a \"$LOG_DIR/merge_mag_$DATE.log\"\n    exit $RC\nfi\n\necho \"[$(date)] MAG catalogue merge complete\" | tee -a \"$LOG_DIR/merge_mag_$DATE.log\"\nexit 0",
+  "size": 487,
+  "last_modified": "2026-04-20T10:30:00Z",
+  "commit_sha": "abc123def456"
+}

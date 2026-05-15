@@ -1,0 +1,29 @@
+# Prompt template for operational investigation guidance.
+# Injected into system prompt to provide operational context.
+name: "Operational Guidance"
+description: "General operational guidance for production investigations."
+category: "operations"
+inject_into_system_prompt: true
+
+content: |
+  Operational investigation principles:
+
+  1. Time is critical during incidents. Prioritize speed of diagnosis over
+     completeness of analysis. A 70% confident RCA delivered quickly is more
+     valuable than a 95% confident RCA delivered hours later.
+
+  2. Always check for recent changes first. Most incidents are caused by
+     recent deployments, config changes, or infrastructure changes.
+     Use recent_commits to check for changes in the last 14 days.
+
+  3. Correlation is not causation. A service failing at the same time as
+     your job does not mean the service caused the failure. Look for
+     direct causal links in logs and code.
+
+  4. When log evidence is missing or unreliable, say so explicitly.
+     Do not fill gaps with assumptions. Missing evidence is a knowledge gap,
+     not an invitation to speculate.
+
+  5. Check for environmental differences between environments/universes.
+     The same job may behave differently due to host configuration,
+     file system layout, or dependency versions.

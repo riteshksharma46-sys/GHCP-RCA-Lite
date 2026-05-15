@@ -1,0 +1,32 @@
+{
+  "result": {
+    "number": "INC0000001",
+    "state": "Resolved",
+    "priority": "4",
+    "urgency": "3",
+    "severity": "3",
+    "short_description": "_STUB_ ControlM CTUPRCONNCRV - Alert from S1PN_RTCE_MERGE_MAG_CATALOGUE - ENDED NOTOK - CODE = 1",
+    "description": "Control-M alert. Job S1PN_RTCE_MERGE_MAG_CATALOGUE ended with exit code 1. Investigation needed.",
+    "category": "Batch / Alerts",
+    "subcategory": "",
+    "business_service": "Real Time Credit Engine",
+    "cmdb_ci": {"display_value": "Real Time Credit Engine - Production"},
+    "assignment_group": {"display_value": "App Support L2"},
+    "assigned_to": {"display_value": "REDACTED"},
+    "opened_by": {"display_value": "batch_monitor"},
+    "opened_at": "2026-05-05 05:11:10",
+    "resolved_at": "2026-05-05 05:55:23",
+    "closed_at": "2026-05-05 05:55:23",
+    "close_code": "Solved (Workaround)",
+    "close_notes": "PDcubes regenerated again from backend after checking logs. S1PN_RTCE_MERGE_MAG_CATALOGUE completed after rerun.",
+    "problem_id": {"display_value": "PRB0104152", "value": "REDACTED_SYSID"},
+    "u_host": "batch-prod-01.example.com",
+    "u_application": "BatchApp_Prod / S1PN_RTCE_03_SIMULATION",
+    "work_notes": "2026-05-05 05:15:00 - Investigating failed batch job S1PN_RTCE_MERGE_MAG_CATALOGUE.\n2026-05-05 05:30:00 - PDcubes appear stale. Regenerating from backend.\n2026-05-05 05:50:00 - Rerun successful. Job completed OK.",
+    "comments": "",
+    "sys_id": "REDACTED_SYSID",
+    "sys_class_name": "incident",
+    "sys_created_on": "2026-05-05 05:11:10",
+    "sys_updated_on": "2026-05-05 05:55:23"
+  }
+}

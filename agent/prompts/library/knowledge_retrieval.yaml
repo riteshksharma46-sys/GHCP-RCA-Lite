@@ -1,0 +1,32 @@
+# Prompt template for knowledge base retrieval.
+# Variables: {query}, {universe}, {max_results}
+name: "Knowledge Retrieval"
+description: "Search vendor docs and verified runbooks for relevant information."
+category: "knowledge"
+inject_into_system_prompt: false
+
+template: |
+  Search the knowledge base for: {query}
+
+  Universe: {universe}
+  Return up to {max_results} relevant results.
+
+  For each result:
+  - State the source document/runbook.
+  - Quote the relevant section.
+  - Explain how it applies to the current context.
+  - Rate relevance (high/medium/low).
+
+  If no results are found, state that clearly — do not fabricate information.
+
+variables:
+  - name: query
+    required: true
+    description: "The search query"
+  - name: universe
+    required: true
+    description: "Target universe"
+  - name: max_results
+    required: false
+    default: "5"
+    description: "Maximum number of results to return"

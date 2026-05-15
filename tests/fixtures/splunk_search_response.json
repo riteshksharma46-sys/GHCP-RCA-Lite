@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "_time": "2026-05-05T05:12:30.000+10:00",
+      "_raw": "05:12:30 ERROR pdcube_generator: Failed to open catalogue file /data/rtce/mag_input.dat — No such file or directory",
+      "source": "/var/log/rtce/batch/merge_mag_20260505.log",
+      "sourcetype": "ps",
+      "host": "batch-prod-01",
+      "USER": "rtce_svc",
+      "COMMAND": "/bin/bash",
+      "ARGS": "/opt/rtce/scripts/merge_mag_catalogue.sh",
+      "PID": "34521",
+      "ELAPSED": "00:02:15"
+    },
+    {
+      "_time": "2026-05-05T05:14:45.000+10:00",
+      "_raw": "05:14:45 ERROR merge_mag_catalogue.sh: pdcube_generator exited with code 1",
+      "source": "/var/log/rtce/batch/merge_mag_20260505.log",
+      "sourcetype": "ps_ext",
+      "host": "batch-prod-01"
+    }
+  ]
+}

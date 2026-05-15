@@ -1,0 +1,13 @@
+{
+  "key": "PROJ-123",
+  "fields": {
+    "summary": "_STUB_ Investigate intermittent MAG catalogue merge failures",
+    "status": {"name": "In Progress"},
+    "assignee": {"displayName": "REDACTED"},
+    "created": "2026-04-28T10:00:00.000+1000",
+    "updated": "2026-05-05T06:00:00.000+1000",
+    "description": "Multiple incidents reported for S1PN_RTCE_MERGE_MAG_CATALOGUE failing with exit code 1.",
+    "priority": {"name": "High"},
+    "issuetype": {"name": "Bug"}
+  }
+}

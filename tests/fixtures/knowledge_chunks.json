@@ -1,0 +1,18 @@
+{
+  "ids": [["vd-001", "vd-002", "fr-001"]],
+  "documents": [
+    [
+      "_STUB_ The pdcube_generator utility merges catalogue data from multiple input sources. It requires all input files to exist before execution.",
+      "_STUB_ MAG catalogue files are generated daily by the upstream S1PN_RTCE_PREP_MAG_DATA job. If this job fails, downstream merge will also fail.",
+      "_STUB_ Past RCA: INC0595870700 — S1PN_RTCE_MERGE_MAG_CATALOGUE failed because pdcubes input file was not regenerated after a config change. Resolution: rerun pdcubes generation from backend."
+    ]
+  ],
+  "metadatas": [
+    [
+      {"source": "vendor_docs_legacy", "doc_name": "pdcube_reference.pdf", "page": 12},
+      {"source": "vendor_docs_legacy", "doc_name": "rtce_batch_guide.pdf", "page": 45},
+      {"source": "feedback_runbook_legacy", "incident_id": "INC0595870700", "verdict": "spot_on"}
+    ]
+  ],
+  "distances": [[0.15, 0.22, 0.31]]
+}

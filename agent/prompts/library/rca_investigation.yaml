@@ -1,0 +1,37 @@
+# Prompt template for RCA investigation.
+# Variables: {incident_id}, {universe}, {skills}
+name: "RCA Investigation"
+description: "Main prompt for investigating a production incident."
+category: "investigation"
+inject_into_system_prompt: false
+
+template: |
+  Analyze incident {incident_id} in universe {universe}.
+
+  Follow the canonical investigation protocol:
+  1. Fetch the incident from the ticketing system.
+  2. Identify the failed component (job, service, process).
+  3. Trace the code and dependencies.
+  4. Search logs for evidence.
+  5. Check past incidents and knowledge base.
+  6. Synthesize into a structured RCA.
+
+  Skills loaded: {skills}
+
+  IMPORTANT:
+  - Every causal claim must cite at least one evidence ID from a tool response.
+  - Distinguish immediate cause from root cause.
+  - Be honest about knowledge gaps.
+  - End by calling submit_rca with a complete structured payload.
+
+variables:
+  - name: incident_id
+    required: true
+    description: "The incident ticket ID (e.g. INC0012345)"
+  - name: universe
+    required: true
+    description: "The target universe/environment"
+  - name: skills
+    required: false
+    default: "canonical_investigation"
+    description: "Comma-separated list of loaded skills"

@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "job_name": "S1PN_RTCE_MERGE_MAG_CATALOGUE",
+      "exit_code": "1",
+      "host": "batch-prod-01",
+      "_time": "2026-05-05T05:14:45.000+10:00"
+    }
+  ]
+}

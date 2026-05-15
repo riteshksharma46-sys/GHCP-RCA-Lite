@@ -1,0 +1,32 @@
+# Prompt template for confidence scoring guidance.
+# This template IS injected into the system prompt to shape
+# how the agent reasons about confidence.
+name: "Confidence Scoring"
+description: "Guidelines for assigning and explaining confidence scores."
+category: "scoring"
+inject_into_system_prompt: true
+
+content: |
+  When assigning a confidence score (0.0 to 1.0), consider these factors:
+
+  Evidence quality:
+  - Direct log evidence (error messages, stack traces): +0.2
+  - Code inspection confirming the failure path: +0.15
+  - Past incident with same signature and confirmed fix: +0.15
+  - Vendor documentation supporting the diagnosis: +0.1
+  - Circumstantial evidence only (timing correlation): +0.05
+
+  Confidence reducers:
+  - Unable to access logs for the incident window: -0.2
+  - No code inspection (script not found): -0.15
+  - Multiple equally plausible hypotheses: -0.15
+  - Evidence contradicts the proposed root cause: -0.2
+  - No past incidents for comparison: -0.05
+
+  Hard caps (applied automatically by the system):
+  - Fewer than 3 evidence citations: capped at 0.6
+  - Immediate cause and root cause too similar: capped at 0.5
+  - High confidence with no knowledge gaps: capped at 0.8
+  - No past incident search performed: capped at 0.7
+
+  Always explain your confidence rationale referencing specific evidence.

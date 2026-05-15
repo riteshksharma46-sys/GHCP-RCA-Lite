@@ -1,0 +1,11 @@
+{
+  "result": [
+    {
+      "number": "INC0595870700",
+      "short_description": "_STUB_ S1PN_RTCE_MERGE_MAG_CATALOGUE - ENDED NOTOK",
+      "resolution_notes": "Restarted pdcubes generation service. Job completed on rerun.",
+      "closed_at": "2026-04-15 06:30:00",
+      "close_code": "Solved (Workaround)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "repo": "rtce-batch",
+    "file_path": "scripts/nightly_batch.sh",
+    "line": 45,
+    "match_line": "source /opt/rtce/scripts/merge_mag_catalogue.sh"
+  },
+  {
+    "repo": "rtce-batch",
+    "file_path": "scripts/mag_full_rebuild.sh",
+    "line": 12,
+    "match_line": "/opt/rtce/scripts/merge_mag_catalogue.sh --force"
+  }
+]

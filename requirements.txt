@@ -1,0 +1,43 @@
+# Core
+pyyaml>=6.0
+python-dotenv>=1.0
+requests>=2.31
+tenacity>=8.2
+loguru>=0.7
+pydantic>=2.0
+
+# UI
+streamlit>=1.32
+httpx>=0.27
+httpx-sse>=0.4
+
+# Vector store + retrieval
+chromadb>=0.5
+rank_bm25>=0.2
+numpy>=1.26
+
+# Doc parsers
+pypdf>=4.2
+python-docx>=1.1
+markdown-it-py>=3.0
+beautifulsoup4>=4.12
+lxml>=5.1
+
+# Splunk SDK
+splunk-sdk>=2.0
+
+# Bitbucket
+atlassian-python-api>=3.41
+
+# MCP servers
+mcp>=1.0
+
+# OS keyring (secrets stored in Windows Credential Manager, not .env)
+keyring>=25.0
+
+# Testing
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# Linting
+ruff>=0.4

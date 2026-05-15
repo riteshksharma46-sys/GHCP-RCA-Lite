@@ -1,0 +1,91 @@
+# Investigation Guidance — operational context for RCA investigations.
+# Configure this per-application/team. The agent reads these values
+# to shape its investigation behavior and default queries.
+
+# Application target — what system is being investigated.
+# Change this when switching to a different application.
+application:
+  name: "RTCE"
+  full_name: "Real-Time Credit Engine"
+  description: "Batch and real-time credit processing system"
+  # Primary tech stack — helps agent frame its searches
+  tech_stack:
+    - "Control-M batch scheduling"
+    - "Shell scripts (ksh/bash)"
+    - "Oracle DB"
+    - "Java services"
+
+# Splunk investigation defaults.
+# These are loaded into the agent's context so it knows what to search.
+splunk:
+  # Default SPL patterns for this application.
+  # Use {host}, {index}, {earliest}, {latest} as placeholders.
+  default_queries:
+    process_listing: >-
+      index={index} sourcetype IN (ps, ps_ext)
+      host IN ({hosts})
+      ARGS="*{script_name}*"
+    error_search: >-
+      index={index} host IN ({hosts})
+      (ERROR OR FATAL OR Exception OR NOTOK)
+    job_sysout: >-
+      index={index} sourcetype="/opt/controlm/sysout/*"
+      host IN ({hosts})
+
+  # Known reliability notes per source type
+  source_reliability:
+    sysout: "Varies by environment — legacy is ~80% unreliable, new is better"
+    ps_listings: "High reliability — always prefer over sysout when available"
+    application_logs: "Depends on application logging configuration"
+
+# Source code investigation
+source_code:
+  # File extensions considered relevant for this application
+  relevant_extensions:
+    - sh
+    - ksh
+    - bash
+    - py
+    - xml
+    - sql
+    - java
+    - properties
+    - cfg
+  # Patterns that indicate a script call/dependency
+  dependency_patterns:
+    - "source "
+    - ". /"
+    - "exec "
+    - "call "
+    - "import "
+
+# Ticketing / incident management
+ticketing:
+  system: "ServiceNow"
+  # Fields to extract from incident tickets
+  key_fields:
+    - "short_description"
+    - "description"
+    - "work_notes"
+    - "assignment_group"
+    - "priority"
+    - "cmdb_ci"
+
+# Known error signatures for this application.
+# The agent uses these to quickly classify incidents.
+known_error_patterns:
+  - pattern: "ORA-\\d+"
+    category: "Oracle database error"
+    guidance: "Check Oracle alert log and AWR reports"
+  - pattern: "NOTOK"
+    category: "Control-M job failure"
+    guidance: "Check job sysout and dependent jobs"
+  - pattern: "java.lang.OutOfMemoryError"
+    category: "JVM memory exhaustion"
+    guidance: "Check heap settings and recent traffic patterns"
+  - pattern: "Connection refused"
+    category: "Service connectivity"
+    guidance: "Check if target service is running and firewall rules"
+  - pattern: "No space left on device"
+    category: "Disk space"
+    guidance: "Check df output and identify large files"

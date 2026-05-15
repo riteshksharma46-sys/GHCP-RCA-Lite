@@ -1,0 +1,47 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Auth artifacts
+data/cookies/*.json
+data/cookies/
+
+# Runtime data — rebuild on each machine
+data/chroma/
+data/repos/
+data/controlm_xml/
+data/controlm_logs/
+data/vendor_docs/
+
+# Logs
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Build artifacts
+dist/
+build/

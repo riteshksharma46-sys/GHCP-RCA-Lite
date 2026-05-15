@@ -1,0 +1,34 @@
+# Prompt template for summarizing investigation results.
+# Variables: {content}, {format}, {audience}
+name: "Summarization"
+description: "Summarize RCA findings or investigation results for different audiences."
+category: "summarization"
+inject_into_system_prompt: false
+
+template: |
+  Summarize the following content for {audience}:
+
+  {content}
+
+  Format: {format}
+
+  Guidelines:
+  - Keep it concise — no longer than the original.
+  - Preserve key facts: what failed, why, what was done.
+  - Include confidence level and any caveats.
+  - Do not add information not present in the source.
+  - For executive summaries: lead with impact and resolution.
+  - For technical summaries: lead with root cause and evidence.
+
+variables:
+  - name: content
+    required: true
+    description: "The content to summarize"
+  - name: format
+    required: false
+    default: "bullet_points"
+    description: "Output format (bullet_points, paragraph, executive)"
+  - name: audience
+    required: false
+    default: "technical team"
+    description: "Target audience (executive, technical team, operations)"

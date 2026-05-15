@@ -1,0 +1,29 @@
+# Prompt template for knowledge base maintenance and cleanup.
+# Variables: {universe}, {action}
+name: "Knowledge Maintenance"
+description: "Audit, clean, and improve the knowledge base quality."
+category: "maintenance"
+inject_into_system_prompt: false
+
+template: |
+  Perform knowledge base maintenance for universe: {universe}
+  Action: {action}
+
+  Available actions:
+  - audit: Review stored runbooks for accuracy and completeness. Flag entries
+    with missing fields, low confidence, or contradictory information.
+  - dedup: Identify duplicate or near-duplicate entries. Recommend which to keep.
+  - enrich: For entries missing fields (job_name, error_signatures, related_systems),
+    attempt to fill them from the RCA content.
+  - stats: Report collection statistics — total docs, average confidence,
+    coverage by incident type, age distribution.
+
+  Report findings in a structured format. Do not modify data without explicit approval.
+
+variables:
+  - name: universe
+    required: true
+    description: "Target universe"
+  - name: action
+    required: true
+    description: "Maintenance action (audit, dedup, enrich, stats)"
