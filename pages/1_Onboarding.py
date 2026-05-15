@@ -30,15 +30,16 @@ st.set_page_config(page_title="Onboarding Wizard", page_icon="🧙", layout="wid
 st.markdown(
     """<style>
     #MainMenu {visibility: hidden;} footer {visibility: hidden;}
-    [data-testid="stToolbar"] {visibility: hidden;} header {visibility: hidden;}
-    .stApp { background-color: #0e1117; color: #fafafa; }
+    [data-testid="stToolbar"] {visibility: hidden;}
     .step-card {
-        background: #161b22; border: 1px solid #30363d;
+        background: var(--secondary-background-color, #f0f2f6);
+        border: 1px solid var(--secondary-background-color, #ddd);
         border-radius: 10px; padding: 16px; margin: 6px 0;
     }
     .step-card h4 { margin: 0 0 4px 0; }
     .skill-card {
-        background: #1c2333; border: 1px solid #30363d;
+        background: var(--secondary-background-color, #f0f2f6);
+        border: 1px solid var(--secondary-background-color, #ddd);
         border-radius: 8px; padding: 12px; margin: 8px 0;
     }
     .badge-auto { background: #22c55e22; color: #22c55e; padding: 2px 8px;

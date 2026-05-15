@@ -42,6 +42,9 @@ desktop.ini
 .idea/
 *.swp
 
+# Runtime
+.rca-pids
+
 # Build artifacts
 dist/
 build/

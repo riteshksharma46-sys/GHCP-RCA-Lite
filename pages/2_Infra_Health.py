@@ -32,8 +32,7 @@ st.set_page_config(page_title="Infra Health", page_icon="🖥️", layout="wide"
 st.markdown(
     """<style>
     #MainMenu {visibility: hidden;} footer {visibility: hidden;}
-    [data-testid="stToolbar"] {visibility: hidden;} header {visibility: hidden;}
-    .stApp { background-color: #0e1117; color: #fafafa; }
+    [data-testid="stToolbar"] {visibility: hidden;}
     </style>""",
     unsafe_allow_html=True,
 )

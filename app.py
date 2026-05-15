@@ -43,51 +43,40 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* Hide deploy button, hamburger, and footer */
+    /* Hide deploy button and footer but keep header for sidebar toggle */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     [data-testid="stToolbar"] {visibility: hidden;}
-    header {visibility: hidden;}
-
-    /* Dark theme overrides */
-    .stApp {
-        background-color: #0e1117;
-        color: #fafafa;
-    }
-
-    /* Sidebar styling */
-    [data-testid="stSidebar"] {
-        background-color: #161b22;
-    }
 
     /* Connection status dot */
     .conn-ok { color: #22c55e; }
     .conn-err { color: #ef4444; }
     .conn-warn { color: #f59e0b; }
 
-    /* Metric cards */
+    /* Metric cards — adapt to theme */
     .metric-card {
-        background: #1c2333;
+        background: var(--secondary-background-color, #f0f2f6);
         border-radius: 8px;
         padding: 12px 16px;
         margin-bottom: 8px;
     }
     .metric-label {
-        color: #8b949e;
+        color: var(--text-color, inherit);
+        opacity: 0.65;
         font-size: 0.85em;
         margin-bottom: 2px;
     }
     .metric-value {
-        color: #fafafa;
+        color: var(--text-color, inherit);
         font-size: 1.6em;
         font-weight: 600;
     }
 
     /* Feedback buttons */
     .feedback-btn {
-        border: 1px solid #30363d;
-        background: #21262d;
-        color: #c9d1d9;
+        border: 1px solid var(--secondary-background-color, #ddd);
+        background: var(--secondary-background-color, #f0f2f6);
+        color: var(--text-color, inherit);
         padding: 8px 24px;
         border-radius: 6px;
         cursor: pointer;
@@ -97,8 +86,8 @@ st.markdown(
 
     /* Post-to-SNOW expander */
     .snow-expander {
-        background: #161b22;
-        border: 1px solid #30363d;
+        background: var(--secondary-background-color, #f0f2f6);
+        border: 1px solid var(--secondary-background-color, #ddd);
         border-radius: 8px;
         padding: 16px;
     }
@@ -472,6 +461,7 @@ with st.sidebar:
         if st.button("Check all connections", use_container_width=True):
             with st.spinner("Checking..."):
                 try:
+                    st.session_state["_llm_health"] = None
                     st.session_state.preflight = get_preflight()
                 except Exception as e:
                     st.error(f"Failed: {e}")
@@ -480,22 +470,26 @@ with st.sidebar:
             pf = st.session_state.preflight
             integrations = pf.get("integrations", {})
 
-            # LLM proxy (orchestrator health)
-            try:
-                h = health_check()
-                llm_ok = h.get("ok", False)
-                llm_ms = h.get("ms", 0)
-                _render_connection_status("llm", {
-                    "status": "ok" if llm_ok else "unreachable",
-                    "detail": f"LLM proxy OK — {cfg.get('llm', {}).get('model', 'unknown')} ({cfg.get('llm', {}).get('provider', 'unknown')})" if llm_ok else "LLM proxy down",
-                    "ms": llm_ms,
-                })
-            except Exception:
-                _render_connection_status("llm", {
-                    "status": "unreachable",
-                    "detail": "LLM proxy not responding",
-                    "hint": "Start orchestrator: node scripts/copilot_orchestrator.mjs",
-                })
+            # LLM proxy — if preflight returned data, the orchestrator proxied it,
+            # so the orchestrator is reachable. Only call /health if we don't
+            # already have proof the orchestrator is up.
+            _llm_status = st.session_state.get("_llm_health")
+            if _llm_status is None:
+                try:
+                    h = health_check()
+                    _llm_status = {
+                        "status": "ok" if h.get("ok") else "unreachable",
+                        "detail": f"LLM proxy OK — {cfg.get('llm', {}).get('model', 'unknown')} ({cfg.get('llm', {}).get('provider', 'unknown')})" if h.get("ok") else "LLM proxy down",
+                        "ms": h.get("ms", 0),
+                    }
+                except Exception:
+                    _llm_status = {
+                        "status": "unreachable",
+                        "detail": "LLM proxy not responding",
+                        "hint": "Start orchestrator: ./start.sh (or node scripts/copilot_orchestrator.mjs)",
+                    }
+                st.session_state["_llm_health"] = _llm_status
+            _render_connection_status("llm", _llm_status)
 
             # Embedder
             if "embedder" in integrations:
@@ -553,6 +547,7 @@ with st.sidebar:
         if st.button("Refresh now", key="refresh_conn"):
             with st.spinner("Refreshing..."):
                 try:
+                    st.session_state["_llm_health"] = None
                     st.session_state.preflight = get_preflight()
                     st.rerun()
                 except Exception as e:
